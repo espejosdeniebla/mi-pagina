@@ -116,11 +116,41 @@
   </main>
 
   <footer class="pie-pagina">
+    <button class="boton-sonido" id="botonSonido" type="button" aria-pressed="false"
+            aria-label="Activar sonido" title="Activar sonido">
+      <svg class="icono-sonido" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/>
+        <path class="ondas-sonido" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"
+              fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path class="sonido-apagado" d="m16 9 5 6m0-6-5 6"
+              fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <audio id="audioAmbiente" src="assets/audio/ambiente.mp3" loop preload="none"></audio>
     <span class="indicador-scroll">Espejos de Niebla · Siembra Vida</span>
   </footer>
 
+  <!-- Configuración y audio compartidos con el resto del sitio -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
   <!-- 1º los datos (editables), 2º la lógica -->
   <script src="arboles-data.js"></script>
   <script src="donaciones.js"></script>
+  <script>
+    // En móviles, gira únicamente los videos horizontales para mostrarlos
+    // completos en vertical, sin recortar su contenido.
+    (() => {
+      const video = document.querySelector('.pagina-donaciones > .video-fondo');
+      if (!video) return;
+      const movil = window.matchMedia('(max-width: 700px)');
+      const ajustarOrientacion = () => {
+        const esHorizontal = video.videoWidth > video.videoHeight;
+        video.classList.toggle('video-rotado', movil.matches && esHorizontal);
+      };
+      video.addEventListener('loadedmetadata', ajustarOrientacion);
+      if (video.readyState >= 1) ajustarOrientacion();
+      movil.addEventListener?.('change', ajustarOrientacion);
+    })();
+  </script>
 </body>
 </html>

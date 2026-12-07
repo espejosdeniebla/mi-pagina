@@ -227,7 +227,7 @@
   for (let i = 0; i < TOTAL; i++) {
     const pos = posiciones[i];
     const arbol = arboles[i];
-    const escala = 0.82 + semilla(i) * 0.5;
+    const escala = (0.82 + semilla(i) * 0.5) * (esMovil() ? 1.2 : 1);
     const rotacion = (semilla(i + 50) - 0.5) * 10;
 
     // Grupo exterior: SOLO posiciona (translate/rotate/scale por atributo).
