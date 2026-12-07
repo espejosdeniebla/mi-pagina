@@ -36,7 +36,7 @@ window.ESPEJOS_CONFIG = {
     tiktok: "https://www.tiktok.com/@espejos.de.niebla",
     youtube: "https://www.youtube.com/@espejosdeniebla",
     documentaryYoutube: "https://www.youtube.com/watch?v=Fiu0cU79A0c&list=RDFiu0cU79A0c&start_radio=1",
-    gallery: "" // REEMPLAZAR: pega aquí la nueva URL cuando esté disponible.
+    gallery: "https://e.fliphtml5.com/hxfud/zcir/index.html"
   },
 
   /* TEXTOS EDITABLES */

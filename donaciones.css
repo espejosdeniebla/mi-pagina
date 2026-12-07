@@ -463,7 +463,7 @@
     background: linear-gradient(to bottom, #0b0d0a 55%, rgba(11,13,10,0));
   }
 
-  .bosque-pantalla {
+vaki  .bosque-pantalla {
     height: auto;
     min-height: 100svh;
     grid-template-columns: minmax(0, 1fr);
@@ -493,12 +493,12 @@
 
 /* Móviles: tarjeta como panel inferior fijo (no depende del cursor) */
 @media (max-width: 700px) {
-  .imagen-logo { width: 96px; }
+  .imagen-logo { width: 50px; }
   .bosque-pantalla { padding: 80px 14px 40px; }
 
   .buscador-campo { min-height: 52px; }
 
-  .bloque-instagram { flex-direction: column; align-items: center; text-align: center; padding: 18px 16px; border-left: 1px solid rgba(255,255,255,.14); border-top: 3px solid var(--amarillo); }
+  .bloque-instagram { flex-direction: column; align-items: center; text-align: center; padding: 18px 16px; border-left: 1px solid rgba(255,255,255,.14); border-top: 3px solidr(--amarillo); }
   .boton-instagram { justify-content: center; width: 100%; padding: 12px 16px; }
 
   .tarjeta-arbol {

@@ -4,7 +4,6 @@
   const navegacion = document.getElementById('navegacionPrincipal');
   const enlaces = [...document.querySelectorAll('[data-seccion]')];
   const secciones = [...document.querySelectorAll('.seccion')];
-  const botonSonido = document.getElementById('botonSonido');
 
   const irA = (id, actualizarURL = true) => {
     const destino = document.getElementById(id);
@@ -72,15 +71,32 @@
     irA(secciones[siguiente].id);
   }
 
-  // Swipe táctil: el navegador maneja el desplazamiento; aquí solo actualizamos el hash.
-  let inicioTouch = 0;
-  contenedor.addEventListener('touchstart', e => { inicioTouch = e.touches[0].clientX; }, { passive: true });
-  contenedor.addEventListener('touchend', e => {
-    const finalTouch = e.changedTouches[0].clientX;
-    if (Math.abs(finalTouch - inicioTouch) > 45) {
-      window.setTimeout(() => sincronizarEstado(), 120);
-    }
+  // Gestos táctiles horizontales: solo actúan cuando el movimiento lateral
+  // domina claramente al vertical, para no interferir con el scroll de contenido.
+  let gesto = null;
+  contenedor.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch') return;
+    gesto = { x: event.clientX, y: event.clientY, dx: 0, horizontal: false };
   }, { passive: true });
+
+  contenedor.addEventListener('pointermove', event => {
+    if (!gesto || event.pointerType !== 'touch') return;
+    const dx = event.clientX - gesto.x;
+    const dy = event.clientY - gesto.y;
+    if (!gesto.horizontal && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      gesto.horizontal = true;
+    }
+    gesto.dx = dx;
+    if (gesto.horizontal && event.cancelable) event.preventDefault();
+  }, { passive: false });
+
+  contenedor.addEventListener('pointerup', event => {
+    if (!gesto || event.pointerType !== 'touch') return;
+    const { dx, horizontal } = gesto;
+    gesto = null;
+    if (horizontal && Math.abs(dx) >= 42) cambiarSeccion(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  contenedor.addEventListener('pointercancel', () => { gesto = null; }, { passive: true });
 
   const observador = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -93,43 +109,6 @@
   secciones.forEach(seccion => observador.observe(seccion));
 
   const config = window.ESPEJOS_CONFIG || {};
-
-  // AUDIO AMBIENTAL: se controla aparte del audio de los videos.
-  // Si assets/audio/ambiente.mp3 no existe, el control se desactiva sin romper la página.
-  const audioAmbiente = document.getElementById('audioAmbiente');
-  if (audioAmbiente && config.audio) audioAmbiente.src = config.audio;
-  const actualizarIconoSonido = (activo) => {
-    if (!botonSonido) return;
-    botonSonido.classList.toggle('sonido-activo', activo);
-    botonSonido.setAttribute('aria-pressed', String(activo));
-    botonSonido.setAttribute('aria-label', activo ? 'Desactivar sonido' : 'Activar sonido');
-    botonSonido.title = activo ? 'Desactivar sonido' : 'Activar sonido';
-  };
-
-  if (botonSonido && audioAmbiente) {
-    audioAmbiente.addEventListener('error', () => {
-      botonSonido.disabled = true;
-      botonSonido.classList.add('sonido-no-disponible');
-      botonSonido.setAttribute('aria-label', 'Audio no disponible');
-      botonSonido.title = 'Agrega assets/audio/ambiente.mp3 para activar el sonido';
-      actualizarIconoSonido(false);
-    });
-
-    botonSonido.addEventListener('click', async () => {
-      if (audioAmbiente.paused) {
-        try {
-          await audioAmbiente.play();
-          actualizarIconoSonido(true);
-        } catch (error) {
-          actualizarIconoSonido(false);
-          console.info('No se pudo reproducir el audio ambiental. Comprueba el archivo configurado.', error);
-        }
-      } else {
-        audioAmbiente.pause();
-        actualizarIconoSonido(false);
-      }
-    });
-  }
 
   // CONFIGURACIÓN CENTRALIZADA: rutas de fondos, redes y enlaces.
   const fondos = config.backgroundVideos || {};

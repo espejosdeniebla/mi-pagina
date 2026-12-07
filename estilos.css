@@ -1139,3 +1139,204 @@ button:focus-visible,
   .contenido-siembra > .bloque-siembra { font-size: 12px; }
   .contenido-siembra .icono-arbol-siembra { width: 88px; height: 88px; }
 }
+
+
+/* =========================================================
+   OPTIMIZACIÓN RESPONSIVE — MENÚ, GESTOS Y NOSOTROS
+   Reglas acotadas a móvil; escritorio conserva su composición.
+   ========================================================= */
+@media (max-width: 700px) {
+  html.pagina-nosotros-documento,
+  body.pagina-nosotros {
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .navegacion-principal {
+    width: 100%;
+    max-width: calc(100vw - 16px);
+    height: 54px;
+    bottom: 18px;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .navegacion-principal .elementos-menu {
+    pointer-events: auto;
+    max-width: calc(100vw - 16px);
+    width: max-content;
+    left: 50%;
+    bottom: 0;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0;
+    padding: 4px;
+    border-radius: 40px;
+    overflow: visible;
+  }
+
+  .navegacion-principal.menu-abierto .elementos-menu {
+    flex-direction: row;
+    bottom: 0;
+    gap: 1px;
+  }
+
+  .navegacion-principal.menu-abierto .elementos-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: clamp(54px, 19vw, 82px);
+    height: 34px;
+    padding: 0 clamp(4px, 1.4vw, 10px);
+    overflow: visible;
+    white-space: nowrap;
+    font-size: clamp(10px, 2.8vw, 12px);
+    line-height: 1;
+    background: transparent;
+    color: var(--negro);
+    backdrop-filter: none;
+    border-radius: 24px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .navegacion-principal.menu-abierto .boton-menu {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .navegacion-principal .etiqueta-menu {
+    display: none;
+  }
+
+  .sitio-horizontal {
+    touch-action: pan-y pinch-zoom;
+    overscroll-behavior-x: contain;
+  }
+
+  .pagina-nosotros {
+    min-height: 100svh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .contenido-nosotros {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+    padding: max(82px, env(safe-area-inset-top) + 70px) 14px
+      max(82px, env(safe-area-inset-bottom) + 68px);
+    justify-content: flex-start;
+    gap: clamp(12px, 2.2vh, 20px);
+  }
+
+  .cabecera-nosotros h1 {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+
+  .equipo {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 10px;
+  }
+
+  .foto-grupal {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    min-height: 150px;
+    max-height: 34svh;
+    border-radius: 17px;
+  }
+
+  .foto-grupal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .fotos-individuales {
+    width: 100%;
+    min-height: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(7px, 2vw, 10px);
+  }
+
+  .tarjeta-integrante {
+    min-width: 0;
+    height: clamp(112px, 29vw, 168px);
+    border-radius: 14px;
+  }
+
+  .tarjeta-integrante img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tarjeta-integrante span {
+    left: 7px;
+    right: 5px;
+    bottom: 7px;
+    font-size: clamp(10px, 2.7vw, 12px);
+    overflow-wrap: anywhere;
+  }
+
+  .descripcion-equipo {
+    width: min(100%, 620px);
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 0 3px;
+    font-size: clamp(12px, 3.2vw, 14px);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .pie-pagina-nosotros {
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 360px) {
+  .navegacion-principal.menu-abierto .elementos-menu a {
+    max-width: 58px;
+    padding-inline: 3px;
+    font-size: 10px;
+  }
+  .navegacion-principal.menu-abierto .boton-menu {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+  .fotos-individuales { gap: 6px; }
+  .tarjeta-integrante { height: 112px; }
+}
+
+@media (max-width: 700px) and (max-height: 620px) {
+  .contenido-nosotros {
+    padding-top: 76px;
+    gap: 10px;
+  }
+  .foto-grupal {
+    min-height: 125px;
+    max-height: 29svh;
+  }
+  .tarjeta-integrante { height: clamp(92px, 23vw, 132px); }
+  .descripcion-equipo { font-size: 11px; line-height: 1.35; }
+}
+
+/* En escritorio, Nosotros conserva la altura y distribución originales. */
